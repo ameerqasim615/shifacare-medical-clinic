@@ -1,0 +1,12 @@
+name = "shifacare-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "shifacare-db"
+database_id = "37be42ff-bcaa-416f-a0c8-0a7c0926e7a4"
+migrations_dir = "../migrations"
+# JWT_SECRET is a Worker secret in production (never committed).
+# Local dev: copy .dev.vars.example to .dev.vars, or the dev fallback is used.

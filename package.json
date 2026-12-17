@@ -1,0 +1,13 @@
+{
+  "name": "shifacare-clinic", "private": true, "version": "1.0.0",
+  "description": "ShifaCare Clinic - medical clinic management system (React + Cloudflare Workers + D1)",
+  "scripts": {
+    "dev:api": "cd worker && npx wrangler dev --local --port 8787",
+    "dev:web": "cd frontend && npm run dev",
+    "db:migrate:local": "cd worker && npx wrangler d1 migrations apply shifacare-db --local",
+    "db:seed:local": "cd worker && npx wrangler d1 execute shifacare-db --local --file=../db/seed.sql",
+    "build": "cd frontend && npm run build && cd ../worker && npx tsc --noEmit",
+    "typecheck": "cd frontend && npx tsc --noEmit && cd ../worker && npx tsc --noEmit",
+    "test:api": "node tests/api.test.mjs"
+  }
+}
